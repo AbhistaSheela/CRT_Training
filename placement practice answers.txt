@@ -1,0 +1,129 @@
+placement practice answers
+
+def basketball(N,K,A):
+    A=[0]+A
+    max_score=0
+    current_score=0
+    for i in range(1,K+1):
+        current_score+=i*A[i]
+    max_score=current_score
+    for i in range(K+1,N+1):
+        current_score-=sum(A[i-K:i])
+        current_score+=K*A[i]
+        max_score=max(max_score,current_score)
+    return max_score
+N=int(input())
+K=int(input())
+A=list(map(int,input().split()))
+print(basketball(N,K,A))
+
+
+def count_collisions(N,A):
+    collisions=0
+    stack=[]
+    for direction in A[:N]:
+        if direction==1:
+            stack.append(1)
+        elif direction==-1:
+            if stack:
+                collisions+=1
+                stack.pop()
+    return collisions
+N=int(input())
+A=list(map(int,input().split()))
+print(count_collisions(N,A))
+
+
+def chocolates(n,jar):
+    total=0
+    for chocolates in jar:
+        full_rounds=chocolates//3
+        remainder=chocolates%3
+        total+=full_rounds
+        if remainder>=1:
+            total+=1
+    return total
+n=int(input())
+jars=list(map(int,input().split()))
+print(chocolates(n,jars))
+
+
+def max_solved(N,P):
+    total=240
+    remaining=total-P
+    if remaining <= 0:
+        return 0
+    def time_for(k):
+        return 5*k*(k+1)//2
+    low=0
+    high=N
+    ans=0
+    while low<=high:
+        mid=(low+high)//2
+        if time_for(mid)<=remaining:
+            ans=mid
+            low=mid+1
+        else:
+            high=mid-1
+    return ans
+N=int(input())
+P=int(input())
+print(max_solved(N,P))
+
+
+def dog_age(N):
+        return N*7
+N=int(input())
+print(dog_age(N))
+
+
+def winning(num_voters,votes):
+    if num_voters==1:
+        return votes[0]
+    vote_count={}
+    for vote in votes:
+        vote_count[vote]=vote_count.get(vote,0)+1
+    party, count = max(vote_count.items(), key = lambda x:x[1])
+    if count>num_votes//2:
+        return party 
+    return -1
+num_votes=int(input())
+votes=list(map(int,input().split()))
+print(winning(num_votes,votes))
+
+
+def vowel(s):
+    vow={'a':0, 'e':0, 'i':0, 'o':0, 'u':0}
+    
+    for char in s:
+        if char in vow:
+            vow[char]+=1
+    
+    frq_vow=max(vow, key=vow.get)
+    print(frq_vow) 
+
+s=input()
+vowel(s.lower())
+
+
+def prime(num):
+    factors={}
+    d=2
+    while num>1:
+        while num%d==0:
+            factors[d]=factors.get(d,0)+1
+            num//=d
+        d+=1
+    return factors
+n=int(input().strip())
+arr=list(map(int, input().split()))
+num=int(input().strip())
+if n==0 or not arr:
+    print(-1)
+else:
+    factors=prime(num)
+    total=0
+    for pf, count in factors.items():
+        if pf<n:
+            total+=count*arr[pf]
+    print(total)
